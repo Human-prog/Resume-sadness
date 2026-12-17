@@ -9,13 +9,22 @@ if (!reduceMotion && stage) {
   });
   stage.addEventListener('pointerleave', () => { stage.style.transform = ''; });
 }
-const ticker = document.querySelector('.ticker-track');
+const ticker = document.querySelector('.signal-strip-inner');
+const decompose = document.querySelector('.decompose-stage');
 let lastScroll = window.scrollY;
 let tickerShift = 0;
 window.addEventListener('scroll', () => {
-  if (!ticker || reduceMotion) return;
-  tickerShift -= (window.scrollY - lastScroll) * 0.35;
-  ticker.style.transform = `translateX(${tickerShift}px)`;
+  if (reduceMotion) return;
+  const scrollDelta = window.scrollY - lastScroll;
+  if (ticker) {
+    tickerShift -= scrollDelta * 0.35;
+    ticker.style.transform = `translateX(${tickerShift}px)`;
+  }
+  if (decompose) {
+    const bounds = decompose.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - bounds.top) / (bounds.height * 0.7)));
+    decompose.style.setProperty('--explode', progress.toFixed(3));
+  }
   lastScroll = window.scrollY;
 }, { passive: true });
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
