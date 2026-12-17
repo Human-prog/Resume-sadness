@@ -1,0 +1,7 @@
+/* Hallmark · responsive correction · mobile exploded view */
+@media (max-width: 860px){
+  .decompose{display:block;min-height:auto;padding-block:var(--s7)}
+  .decompose-stage{min-height:360px;margin-top:var(--s6)}
+  .decompose-plane{width:230px;height:230px}
+  .decompose-core{width:60px;height:60px}
+}
